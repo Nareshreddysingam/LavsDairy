@@ -1,0 +1,85 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+	transition: background 0.4s, color 0.4s;
+}
+
+body {
+	@apply bg-white text-gray-900 transition-colors duration-300;
+}
+
+.dark body {
+	@apply bg-slate-900 text-slate-100;
+}
+
+/* Glassmorphic backgrounds for dark mode */
+.glass-bg {
+	@apply bg-glass backdrop-blur-md shadow-glass border border-slate-700/40;
+}
+.glass-bg-light {
+	@apply bg-glass-light backdrop-blur-md shadow-glass border border-amber-100/40;
+}
+
+/* Adaptive card and section backgrounds */
+.card-bg {
+	@apply bg-white dark:bg-glass-light dark:backdrop-blur-md dark:shadow-glass dark:border dark:border-slate-700/40 transition-all duration-300;
+}
+.section-bg {
+	@apply bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 transition-all duration-300;
+}
+
+/* Adaptive font colors */
+.text-primary {
+	@apply text-gray-900 dark:text-amber-200;
+}
+.text-secondary {
+	@apply text-gray-600 dark:text-slate-300;
+}
+.text-accent {
+	@apply text-amber-600 dark:text-amber-400;
+}
+
+@layer utilities {
+	.animate-fade-in {
+		animation: fadeIn 1s ease both;
+	}
+	.animate-fade-in-up {
+		animation: fadeInUp 1s ease both;
+	}
+	.animate-bounce-in {
+		animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+	}
+	.animate-zoom-in {
+		animation: zoomIn 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+	}
+	.animate-gradient-x {
+		background-size: 200% 200%;
+		animation: gradientX 3s ease-in-out infinite;
+	}
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounceIn {
+	0% { opacity: 0; transform: scale(0.7); }
+	60% { opacity: 1; transform: scale(1.05); }
+	80% { transform: scale(0.95); }
+	100% { transform: scale(1); }
+}
+@keyframes zoomIn {
+	from { opacity: 0; transform: scale(0.8); }
+	to { opacity: 1; transform: scale(1); }
+}
+@keyframes gradientX {
+	0%, 100% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+}
